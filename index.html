@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adscripción – Comisión de Igualdad</title>
+<style>
+body{font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#f7f7f9;margin:0}
+.wrap{max-width:860px;margin:40px auto;background:#fff;padding:32px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.07)}
+h1{margin:0 0 8px}.lead{color:#444;margin-top:0}
+label{display:block;font-weight:600;margin:18px 0 6px}
+input[type=text],input[type=email],select,textarea{width:100%;padding:12px 14px;border:1px solid #d9d9e3;border-radius:10px;font-size:16px}
+textarea{min-height:120px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{font-weight:500;margin:0;display:flex;align-items:center;gap:8px;background:#f0f2f8;border:1px solid #e1e4ef;padding:8px 12px;border-radius:999px}
+button{background:#1f6feb;color:#fff;border:0;padding:14px 20px;border-radius:12px;font-size:16px;cursor:pointer;margin-top:18px}
+.muted{color:#666;font-size:13px;margin-top:24px}
+.note{background:#fff7e6;border:1px solid #ffe2b8;padding:12px 14px;border-radius:10px;font-size:14px;color:#8a5600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Adscripción a la Comisión de Igualdad</h1>
+<p class="lead">Curso 2025–2026 · Completa el formulario para sumarte al equipo.</p>
+<form id="form">
+<div class="row">
+  <div><label>Nombre y apellidos</label><input id="nombre" required></div>
+  <div><label>Correo electrónico</label><input type="email" id="email" required></div>
+</div>
+<div class="row">
+  <div><label>Etapa</label><select id="etapa" required><option value=''>Selecciona…</option><option>Infantil</option><option>Primaria</option><option>ESO</option><option>Bachillerato</option></select></div>
+  <div><label>Departamento / Área</label><input id="departamento" placeholder="Matemáticas, Lengua, Orientación…"></div>
+</div>
+<label>Intereses (marca los que apliquen)</label>
+<div class="chips">
+<label><input type="checkbox" value="Tutorías coeducativas"> Tutorías coeducativas</label>
+<label><input type="checkbox" value="Revisión de materiales"> Revisión de materiales</label>
+<label><input type="checkbox" value="Actividades y eventos"> Actividades y eventos</label>
+<label><input type="checkbox" value="Formación interna"> Formación interna</label>
+<label><input type="checkbox" value="Coordinación y seguimiento"> Coordinación y seguimiento</label>
+<label><input type="checkbox" value="Protocolos AGE"> Protocolos AGE</label>
+</div>
+<div class="row3">
+  <div><label>Disponibilidad semanal</label><select id="disponibilidad" required><option value=''>Selecciona…</option><option>Muy limitada</option><option>Media (1–2 h)</option><option>Buena (3–4 h)</option></select></div>
+  <div><label>Teléfono (opcional)</label><input id="telefono" placeholder="+57 ... / +34 ..."></div>
+  <div><label>Preferencia de reunión</label><select id="preferencia"><option>Presencial</option><option>Virtual</option><option>Mixta</option></select></div>
+</div>
+<label>Comentarios</label><textarea id="comentarios" placeholder="Propuestas o necesidades…"></textarea>
+<div class="note">Al enviar, se abrirá tu correo con un mensaje preparado a la coordinación para confirmar tu alta.</div>
+<button type="submit">Enviar</button>
+<p class="muted">Coordinación: <strong>alexia.bosque@reyescatolicos.edu.co</strong></p>
+</form>
+</div>
+<script>
+document.getElementById('form').addEventListener('submit', function(e){
+  e.preventDefault();
+  const to = document.querySelector('.muted strong').textContent.trim();
+  const nombre = document.getElementById('nombre').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const etapa = document.getElementById('etapa').value;
+  const depto = document.getElementById('departamento').value.trim();
+  const disponibilidad = document.getElementById('disponibilidad').value;
+  const telefono = document.getElementById('telefono').value.trim();
+  const preferencia = document.getElementById('preferencia').value;
+  const comentarios = document.getElementById('comentarios').value.trim();
+  const intereses = Array.from(document.querySelectorAll('.chips input:checked')).map(i=>i.value).join(', ');
+  const subject = encodeURIComponent('Adscripción a la Comisión de Igualdad');
+  const body = encodeURIComponent(
+`Nombre: ${nombre}
+Correo: ${email}
+Etapa: ${etapa}
+Departamento/Área: ${depto}
+Intereses: ${intereses}
+Disponibilidad: ${disponibilidad}
+Preferencia reunión: ${preferencia}
+Teléfono: ${telefono}
+Comentarios: ${comentarios}`);
+  const mailto = `mailto:${to}?subject=${subject}&body=${body}`;
+  window.location.href = mailto;
+});
+</script>
+</body></html>
